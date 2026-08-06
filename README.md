@@ -1,5 +1,11 @@
 # 🚀 Smart Patent Analyzer
 
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-red)
+![Machine Learning](https://img.shields.io/badge/AI-Machine_Learning-orange)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Status](https://img.shields.io/badge/status-Active-success)
+
 An intelligent, full-stack Streamlit application designed for enterprise-grade patent extraction, analysis, and metadata logging. This tool automates the extraction of invention data from documents (`.docx`, `.pptx`, `.pdf`), classifies patent domains via Machine Learning & TF-IDF keyword heuristics, optionally reformulates related patent abstracts using LLMs, and builds detailed, downloadable Word reports.
 
 ## ✨ Features

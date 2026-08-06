@@ -1,0 +1,11 @@
+streamlit
+pdfplumber
+python-docx
+python-pptx
+docxtpl
+deep-translator
+nltk
+requests
+pandas
+scikit-learn
+joblib

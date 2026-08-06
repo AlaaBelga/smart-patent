@@ -1,18 +1,23 @@
 import os
+import urllib.request
 import joblib
 import numpy as np
 
 # Load the model once when the module is imported
 MODEL_PATH = os.path.join(os.path.dirname(__file__), 'models', 'ipc_model.pkl')
+MODEL_URL = "https://huggingface.co/AlaaBelga/patent-classifier/resolve/main/ipc_model.pkl"
 _model = None
 
 def get_model():
     global _model
     if _model is None:
-        if os.path.exists(MODEL_PATH):
-            _model = joblib.load(MODEL_PATH)
-        else:
-            raise FileNotFoundError(f"Model file not found at {MODEL_PATH}. Please run train_model.py first.")
+        if not os.path.exists(MODEL_PATH):
+            print(f"Model not found locally. Downloading from Hugging Face (~477MB)...")
+            os.makedirs(os.path.dirname(MODEL_PATH), exist_ok=True)
+            urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+            print("Download complete!")
+            
+        _model = joblib.load(MODEL_PATH)
     return _model
 
 def predict_classes(summary, top_k=4):

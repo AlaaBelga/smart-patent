@@ -16,8 +16,8 @@ from docx import Document
 from pptx import Presentation
 from deep_translator import GoogleTranslator
 
-from classification import fetch_suggested_classes
-from report import reformulate_abstract_with_groq
+from src.classification.core import fetch_suggested_classes
+from src.reporting.core import reformulate_abstract_with_groq
 
 
 # ---------------------------------------------------------------------------

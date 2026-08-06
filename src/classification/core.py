@@ -17,7 +17,7 @@ import os
 import re
 import urllib.parse
 import time
-import predictor
+from src.classification import predictor
 
 import nltk
 from nltk.corpus import stopwords

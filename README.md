@@ -6,7 +6,33 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Status](https://img.shields.io/badge/status-Active-success)
 
-An intelligent, full-stack Streamlit application designed for enterprise-grade patent extraction, analysis, and metadata logging. This tool automates the extraction of invention data from documents (`.docx`, `.pptx`, `.pdf`), classifies patent domains via Machine Learning & TF-IDF keyword heuristics, optionally reformulates related patent abstracts using LLMs, and builds detailed, downloadable Word reports.
+An intelligent, full-stack Streamlit application designed for enterprise-grade patent extraction, analysis, and metadata logging. 
+
+## 💡 Why this project?
+Patent assessment is often manual and time-consuming. This project automates extraction, classification, summarization, and report generation to accelerate engineering review workflows while keeping classification available offline.
+
+## 🏛 Architecture
+
+```mermaid
+graph TD
+    A[Patent DOCX/PDF] -->|Upload| B(Document Parser)
+    B -->|Raw Text| C(Metadata Extraction)
+    C -->|Cleaned Concepts| D(ML Classifier)
+    C -->|Prior Art| E(LLM Abstract Rewriter)
+    D --> F{SQLite Database}
+    E --> F
+    F --> G[Generated Word Report]
+```
+
+### Technical Stack
+- **Frontend**: Streamlit
+- **Document Parser**: `python-docx`, `PyMuPDF`
+- **Metadata Extraction**: Regex + NLP
+- **ML Classifier**: TF-IDF + Logistic Regression
+- **LLM Engine**: Groq API
+- **Storage**: SQLite
+
+*A lightweight TF-IDF + Logistic Regression classifier was intentionally chosen to provide deterministic offline predictions without requiring internet connectivity.*
 
 ## ✨ Features
 - **Intelligent Parsing:** Extract titles, inventors, problem descriptions, and core concepts directly from raw documents.
@@ -73,14 +99,22 @@ GROQ_API_KEY = "your_api_key_here"
 
 ## 📁 Repository Structure
 
-- `app.py` - The modular, concurrency-safe Streamlit entrypoint.
-- `classification.py` - Houses the ML, TF-IDF, and web-scraping classification logic.
-- `extraction.py` - Handles `.docx`, `.pptx`, and `.pdf` text extraction & NLP cleaning.
-- `database.py` - Manages local `patents.db` SQLite transactions.
-- `predictor.py` - Machine Learning fallback prediction module.
-- `report.py` - Handles generation of the final `template.docx` report.
-- `template.docx` - Essential template file used to stamp outgoing Word reports.
-- `requirements.txt` - Complete list of required pip packages.
+```text
+smart-patent/
+├── app.py                  # The modular, concurrency-safe Streamlit entrypoint
+├── src/                    # Domain-driven modules
+│   ├── classification/     # ML logic, offline predictors, and web-scraping heuristics
+│   ├── extraction/         # DOCX/PPTX/PDF parsing and NLP text cleaning
+│   ├── reporting/          # Logic for stamping and generating the template.docx
+│   └── database/           # SQLite transaction and connection management
+├── models/                 # Cached ML models (e.g. ipc_model.pkl via LFS/HF)
+├── data/                   # Optional raw data assets
+├── docs/                   # Documentation and architectural diagrams
+├── assets/                 # Static assets (images, stylesheets)
+├── tests/                  # Unit and integration tests
+├── template.docx           # Essential template file used to stamp outgoing Word reports
+└── requirements.txt        # Complete list of required pip packages
+```
 
 ---
 

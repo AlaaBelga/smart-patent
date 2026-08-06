@@ -15,21 +15,10 @@ from docx.shared import Inches
 from docx.text.run import Font, Run
 from docxtpl import DocxTemplate, InlineImage, RichText
 
-import importlib
-import classification
-import extraction
-import report
-import database
-
-importlib.reload(classification)
-importlib.reload(extraction)
-importlib.reload(report)
-importlib.reload(database)
-
-from classification import lookup_ipc_description
-from extraction import extract_word_data, extract_pptx_data, extract_pdf_data, extract_similar_patent_data
-from report import append_similar_patents_to_report
-from database import save_to_local_database
+from src.classification.core import lookup_ipc_description
+from src.extraction.core import extract_word_data, extract_pptx_data, extract_pdf_data, extract_similar_patent_data
+from src.reporting.core import append_similar_patents_to_report
+from src.database.core import save_to_local_database
 
 # --- Streamlit Web Interface ---
 st.set_page_config(page_title="Capgemini Universal Patent Filter", layout="wide")

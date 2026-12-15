@@ -24,7 +24,9 @@ DATASET = "nbettencourt/google-patents-data-preview"
 DATA_REVISION = "deff048976080397c8770a1ce3324425540f3bdd"
 MODEL = "AI-Growth-Lab/PatentSBERTa"
 MODEL_REVISION = "3ff1d553c861d8f5bfd902333d97fc95eb6b4c8f"
-RELEASE_DATE = 20220302
+# The weight file already existed on 2021-10-16. Use a more conservative cutoff.
+CHECKPOINT_CUTOFF = 20220302
+CHECKPOINT_SHA256 = "930ede681b57524638b5934abc9098988431b387c0e2674ce1859a4e427fd0a5"
 SEED = 42
 SECTIONS = list("ABCDEFGH")
 COLUMNS = [
@@ -64,9 +66,9 @@ def read_patents(cache, shard_count):
             for record in batch.to_pylist():
                 priority = record["priority_date"] or 0
                 publication = record["publication_date"] or 0
-                if record["family_id"] and (0 < priority <= RELEASE_DATE or 0 < publication <= RELEASE_DATE):
+                if record["family_id"] and (0 < priority <= CHECKPOINT_CUTOFF or 0 < publication <= CHECKPOINT_CUTOFF):
                     older_families.add(record["family_id"])
-                if not RELEASE_DATE < priority <= publication or not record["family_id"] or not record["publication_number"]:
+                if not CHECKPOINT_CUTOFF < priority <= publication or not record["family_id"] or not record["publication_number"]:
                     rejects["missing_identifier_or_pre_checkpoint_priority"] += 1
                     continue
                 codes = {item["code"] for item in record["ipc"] if item["first"] and item["code"]}
@@ -182,6 +184,8 @@ def load_encoder(args, quantize):
     if args.model_dir:
         with (args.model_dir / "pytorch_model.bin").open("rb") as stream:
             local_hash = file_digest(stream, "sha256").hexdigest()
+        if local_hash != CHECKPOINT_SHA256:
+            raise ValueError("Local weights do not match the pinned PatentSBERTa checkpoint.")
     else:
         local_hash = None
 
@@ -401,7 +405,7 @@ def main():
         "status": "split_verified",
         "task": "English title plus abstract to first IPC section (A-H)",
         "dataset": DATASET, "dataset_revision": DATA_REVISION, "shard_sha256": source_hashes,
-        "model": MODEL, "model_revision": MODEL_REVISION, "model_initial_release": RELEASE_DATE,
+        "model": MODEL, "model_revision": MODEL_REVISION, "checkpoint_priority_cutoff": CHECKPOINT_CUTOFF,
         "seed": SEED, "sections": SECTIONS, "filters": rejects,
         "eligible_before_deduplication": len(rows),
         "removed_family_or_text_duplicates": len(rows) - sum(map(len, splits.values())),

@@ -1,0 +1,322 @@
+{
+  "status": "validation_completed",
+  "task": "English title plus abstract to first IPC section (A-H)",
+  "dataset": "nbettencourt/google-patents-data-preview",
+  "dataset_revision": "deff048976080397c8770a1ce3324425540f3bdd",
+  "shard_sha256": {
+    "publications000000000000.parquet": "af62fb4a29b1ae19bf09afb975a39b600e96e3d7255441f00d6494f2b5874151",
+    "publications000000000001.parquet": "f73ba9ec99efb9765995ed3fbf0b4174f3c64d05e20f03bfebd7370525be8bd9",
+    "publications000000000002.parquet": "8c187b6aaedbc2f8a6b076ce5fc5d921394e2d10725ad3889c94f0672bec367f",
+    "publications000000000003.parquet": "caf6dd51eaaccc266eaca18abae1f4824278758566a65d339a7baf44998887ec",
+    "publications000000000004.parquet": "1855d25a8025e3ee5c5385ceb0b96ed60498f7231d78e297d1703d99b99e4fb4",
+    "publications000000000005.parquet": "464231de94e7dfa246b2508cb9a25aafc102e2e62c7bcc42a692892b242bde06",
+    "publications000000000006.parquet": "cfb184a5c07ce31c930ed22c8efb63e9cec9824bed0af99832ebd051de475e2c",
+    "publications000000000007.parquet": "69c54ba0b49e274630adf64d9504ef7cd52eead364d0c7885fb2a27cd480aa7f",
+    "publications000000000008.parquet": "8575202a8167416f80282b63614bb920a7d848071b34189071f7f2e8ab4a892e",
+    "publications000000000009.parquet": "5fffeea4eca8f964c6a0339e1614a3f4389add41aecf25ee4d945b8044e13c02",
+    "publications000000000010.parquet": "28bd87c8df2829087f0574d6e5b5430fb6d8c60d84e6868bdfa71fd6431ce0b9",
+    "publications000000000011.parquet": "caf96e0d2568856a11a0e4f33d63fd9092c05706e1e93046e3d41251acd8a7cb",
+    "publications000000000012.parquet": "69b638542050a5d20b511de629d5de87c18b87f1f8dd89454e3b93836af8214c",
+    "publications000000000013.parquet": "1890e70dd90d229bfd52f1bf6af06fba46f790f47840f9c64bebf57905c74f1d",
+    "publications000000000014.parquet": "4a5513428da4875d30f3db6c7666737166f306a8f2fbb1f4d44f9794ff24f54f",
+    "publications000000000015.parquet": "a6d004e829d6d5f5d1b9024c3876dfcd6322dd7edbae6a8c1b2be1e1e4e8c47b"
+  },
+  "model": "AI-Growth-Lab/PatentSBERTa",
+  "model_revision": "3ff1d553c861d8f5bfd902333d97fc95eb6b4c8f",
+  "checkpoint_priority_cutoff": 20220302,
+  "seed": 42,
+  "sections": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "filters": {
+    "missing_identifier_or_pre_checkpoint_priority": 97370,
+    "missing_or_short_english_text": 123,
+    "missing_or_ambiguous_primary_ipc": 56,
+    "observed_pre_checkpoint_family": 3
+  },
+  "eligible_before_deduplication": 5530,
+  "removed_family_or_text_duplicates": 2,
+  "split_support": {
+    "train": {
+      "A": 413,
+      "B": 1003,
+      "C": 332,
+      "D": 47,
+      "E": 215,
+      "F": 322,
+      "G": 977,
+      "H": 560
+    },
+    "dev": {
+      "A": 89,
+      "B": 215,
+      "C": 71,
+      "D": 10,
+      "E": 46,
+      "F": 69,
+      "G": 209,
+      "H": 120
+    },
+    "test": {
+      "A": 89,
+      "B": 215,
+      "C": 71,
+      "D": 10,
+      "E": 46,
+      "F": 69,
+      "G": 210,
+      "H": 120
+    }
+  },
+  "runtime": {
+    "codespaces": true,
+    "versions": {
+      "scikit-learn": "1.8.0",
+      "pyarrow": "20.0.0",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.51.3"
+    },
+    "max_length": 96,
+    "quantized": true,
+    "threads": 2,
+    "fine_tune_epochs": 0,
+    "fine_tune_layers": 2,
+    "device": "cpu",
+    "local_checkpoint_sha256": null
+  },
+  "validation_benchmark_tfidf": {
+    "accuracy": 0.6755126658624849,
+    "macro_f1": 0.6178328109517465
+  },
+  "validation_trials": [
+    {
+      "classifier": "logistic-c0.3-weight-None",
+      "transformer_weight": 1,
+      "accuracy": 0.5621230398069964,
+      "macro_f1": 0.37246805533455607
+    },
+    {
+      "classifier": "logistic-c0.3-weight-None",
+      "transformer_weight": 0.75,
+      "accuracy": 0.6344993968636912,
+      "macro_f1": 0.5070915257827364
+    },
+    {
+      "classifier": "logistic-c0.3-weight-None",
+      "transformer_weight": 0.5,
+      "accuracy": 0.6646562123039808,
+      "macro_f1": 0.5731735845546881
+    },
+    {
+      "classifier": "logistic-c0.3-weight-None",
+      "transformer_weight": 0.25,
+      "accuracy": 0.6779252110977081,
+      "macro_f1": 0.6013275236764141
+    },
+    {
+      "classifier": "logistic-c0.3-weight-balanced",
+      "transformer_weight": 1,
+      "accuracy": 0.5500603136308806,
+      "macro_f1": 0.5007543641912633
+    },
+    {
+      "classifier": "logistic-c0.3-weight-balanced",
+      "transformer_weight": 0.75,
+      "accuracy": 0.6550060313630881,
+      "macro_f1": 0.614448131694612
+    },
+    {
+      "classifier": "logistic-c0.3-weight-balanced",
+      "transformer_weight": 0.5,
+      "accuracy": 0.6743063932448733,
+      "macro_f1": 0.6100451990599272
+    },
+    {
+      "classifier": "logistic-c0.3-weight-balanced",
+      "transformer_weight": 0.25,
+      "accuracy": 0.6779252110977081,
+      "macro_f1": 0.6192259833985785
+    },
+    {
+      "classifier": "logistic-c3-weight-None",
+      "transformer_weight": 1,
+      "accuracy": 0.6453558504221955,
+      "macro_f1": 0.5270661442555357
+    },
+    {
+      "classifier": "logistic-c3-weight-None",
+      "transformer_weight": 0.75,
+      "accuracy": 0.6706875753920386,
+      "macro_f1": 0.5798321083439117
+    },
+    {
+      "classifier": "logistic-c3-weight-None",
+      "transformer_weight": 0.5,
+      "accuracy": 0.6863691194209891,
+      "macro_f1": 0.6148251135510592
+    },
+    {
+      "classifier": "logistic-c3-weight-None",
+      "transformer_weight": 0.25,
+      "accuracy": 0.6839565741857659,
+      "macro_f1": 0.6289848384746619
+    },
+    {
+      "classifier": "logistic-c3-weight-balanced",
+      "transformer_weight": 1,
+      "accuracy": 0.594692400482509,
+      "macro_f1": 0.5403895354816375
+    },
+    {
+      "classifier": "logistic-c3-weight-balanced",
+      "transformer_weight": 0.75,
+      "accuracy": 0.6405307599517491,
+      "macro_f1": 0.5823186578719554
+    },
+    {
+      "classifier": "logistic-c3-weight-balanced",
+      "transformer_weight": 0.5,
+      "accuracy": 0.6779252110977081,
+      "macro_f1": 0.6292117101317471
+    },
+    {
+      "classifier": "logistic-c3-weight-balanced",
+      "transformer_weight": 0.25,
+      "accuracy": 0.6803377563329313,
+      "macro_f1": 0.6211410255997121
+    },
+    {
+      "classifier": "logistic-c30-weight-None",
+      "transformer_weight": 1,
+      "accuracy": 0.6260554885404102,
+      "macro_f1": 0.5820526871459362
+    },
+    {
+      "classifier": "logistic-c30-weight-None",
+      "transformer_weight": 0.75,
+      "accuracy": 0.6550060313630881,
+      "macro_f1": 0.5982389040980317
+    },
+    {
+      "classifier": "logistic-c30-weight-None",
+      "transformer_weight": 0.5,
+      "accuracy": 0.6682750301568154,
+      "macro_f1": 0.6101970373189205
+    },
+    {
+      "classifier": "logistic-c30-weight-None",
+      "transformer_weight": 0.25,
+      "accuracy": 0.6924004825090471,
+      "macro_f1": 0.6348004216672332
+    },
+    {
+      "classifier": "logistic-c30-weight-balanced",
+      "transformer_weight": 1,
+      "accuracy": 0.6031363088057901,
+      "macro_f1": 0.5596346191673538
+    },
+    {
+      "classifier": "logistic-c30-weight-balanced",
+      "transformer_weight": 0.75,
+      "accuracy": 0.6417370325693607,
+      "macro_f1": 0.5958601668296897
+    },
+    {
+      "classifier": "logistic-c30-weight-balanced",
+      "transformer_weight": 0.5,
+      "accuracy": 0.6779252110977081,
+      "macro_f1": 0.6270029238449665
+    },
+    {
+      "classifier": "logistic-c30-weight-balanced",
+      "transformer_weight": 0.25,
+      "accuracy": 0.6851628468033776,
+      "macro_f1": 0.6224605206216909
+    },
+    {
+      "classifier": "rbf-c1",
+      "transformer_weight": 1,
+      "accuracy": 0.661037394451146,
+      "macro_f1": 0.5942200099982791
+    },
+    {
+      "classifier": "rbf-c1",
+      "transformer_weight": 0.75,
+      "accuracy": 0.6755126658624849,
+      "macro_f1": 0.6110005218362893
+    },
+    {
+      "classifier": "rbf-c1",
+      "transformer_weight": 0.5,
+      "accuracy": 0.6863691194209891,
+      "macro_f1": 0.63380018169988
+    },
+    {
+      "classifier": "rbf-c1",
+      "transformer_weight": 0.25,
+      "accuracy": 0.6899879372738239,
+      "macro_f1": 0.6315231480563127
+    },
+    {
+      "classifier": "rbf-c5",
+      "transformer_weight": 1,
+      "accuracy": 0.6658624849215923,
+      "macro_f1": 0.598146594283641
+    },
+    {
+      "classifier": "rbf-c5",
+      "transformer_weight": 0.75,
+      "accuracy": 0.6851628468033776,
+      "macro_f1": 0.6246692948418138
+    },
+    {
+      "classifier": "rbf-c5",
+      "transformer_weight": 0.5,
+      "accuracy": 0.6851628468033776,
+      "macro_f1": 0.630657913885555
+    },
+    {
+      "classifier": "rbf-c5",
+      "transformer_weight": 0.25,
+      "accuracy": 0.6984318455971049,
+      "macro_f1": 0.6442603315027436
+    },
+    {
+      "classifier": "rbf-c20",
+      "transformer_weight": 1,
+      "accuracy": 0.6646562123039808,
+      "macro_f1": 0.5992471694235908
+    },
+    {
+      "classifier": "rbf-c20",
+      "transformer_weight": 0.75,
+      "accuracy": 0.6863691194209891,
+      "macro_f1": 0.6273416273887058
+    },
+    {
+      "classifier": "rbf-c20",
+      "transformer_weight": 0.5,
+      "accuracy": 0.6875753920386007,
+      "macro_f1": 0.6327013097132503
+    },
+    {
+      "classifier": "rbf-c20",
+      "transformer_weight": 0.25,
+      "accuracy": 0.6936067551266586,
+      "macro_f1": 0.6379500105975329
+    }
+  ],
+  "selected_on_validation": {
+    "classifier": "rbf-c5",
+    "transformer_weight": 0.25,
+    "accuracy": 0.6984318455971049,
+    "macro_f1": 0.6442603315027436
+  }
+}

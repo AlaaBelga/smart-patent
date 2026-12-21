@@ -29,8 +29,7 @@ from collections import Counter
 
 import pandas as pd
 import streamlit as st
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+from src.classification.local_index import DEFINITIONS, LocalIndex, roll_up_to_main_group
 
 from deep_translator import GoogleTranslator
 
@@ -248,45 +247,19 @@ def clean_summary_for_search(text, vectorizer=None):
 # ---------------------------------------------------------------------------
 
 @st.cache_resource
+def _load_local_index(csv_path=None):
+    try:
+        return LocalIndex(csv_path or DEFINITIONS)
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"Error loading IPC definitions: {exc}")
+        return None
+
+
 def load_tfidf_and_data(csv_path=None):
-    """
-    Loads WIPO IPC definitions dataset, fits TF-IDF vectorizer with
-    unigram+bigram support, and returns (dataframe, vectorizer, tfidf_matrix)
-    for quick expansion and local cosine-similarity search.
-    """
-    if csv_path is None:
-        csv_path = os.path.join(
-            os.path.dirname(os.path.abspath(__file__)), "classes", "ipc_definitions.csv"
-        )
-    if os.path.exists(csv_path):
-        try:
-            df = pd.read_csv(csv_path)
-            df["definition_clean"] = df["definition"].fillna("").astype(str).str.lower()
-            definitions = df["definition_clean"].tolist()
-            vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2))
-            tfidf_matrix = vectorizer.fit_transform(definitions)
-            return df, vectorizer, tfidf_matrix
-        except Exception as e:
-            print(f"Error fitting and caching TF-IDF data: {e}")
-    return None, None, None
-
-
-# ---------------------------------------------------------------------------
-# IPC code helpers
-# ---------------------------------------------------------------------------
-
-def roll_up_to_main_group(class_code: str) -> str:
-    """
-    Rolls up a granular subclass-group code (e.g. H01M 10/42)
-    to its parent main group representation (e.g. H01M 10/00).
-    """
-    clean = re.sub(r"\s+", "", class_code)
-    match = re.match(r"^([A-H]\d{2}[A-Z])(\d+)/", clean)
-    if match:
-        subclass = match.group(1)
-        group = match.group(2)
-        return f"{subclass} {group}/00"
-    return class_code
+    index = _load_local_index(csv_path)
+    if index is None:
+        return None, None, None
+    return index.frame, index.vectorizer, index.matrix
 
 
 def format_class_code_for_txt(class_code):
@@ -316,8 +289,7 @@ def lookup_ipc_description(class_code):
         return ""
 
     filename = f"EN_ipc_section_{section_letter}_title_list_20260101.txt"
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    filepath = os.path.join(base_dir, "classes", filename)
+    filepath = DEFINITIONS.parent / filename
     if not os.path.exists(filepath):
         return ""
 
@@ -344,13 +316,11 @@ def lookup_ipc_description(class_code):
 
     # 2. Fallback: Search the 80k definitions CSV file
     try:
-        base_dir = os.path.dirname(os.path.abspath(__file__))
-        csv_path = os.path.join(base_dir, "classes", "ipc_definitions.csv")
+        csv_path = DEFINITIONS
         if os.path.exists(csv_path):
-            import pandas as pd
             df = pd.read_csv(csv_path)
             stripped_class = re.sub(r"\s+", "", class_code).lower()
-            df['clean_group'] = df['main_group'].fillna("").astype(str).str.replace(r"\s+", "", regex=True).str.lower()
+            df['clean_group'] = df['class_code'].fillna("").astype(str).str.replace(r"\s+", "", regex=True).str.lower()
             match_row = df[df['clean_group'] == stripped_class]
             if not match_row.empty:
                 return str(match_row.iloc[0]['definition']).strip()
@@ -369,33 +339,8 @@ def _run_local_tfidf_search(expanded_summary, csv_path=None):
     Runs Engine 2 — local TF-IDF cosine-similarity search over WIPO
     definitions.  Returns up to 4 class codes or an empty list.
     """
-    df, vectorizer, tfidf_matrix = load_tfidf_and_data(csv_path)
-    if df is None:
-        return []
-
-    try:
-        summary_vec = vectorizer.transform([expanded_summary])
-        sims = cosine_similarity(summary_vec, tfidf_matrix)[0]
-
-        # Hierarchical weighting: boost specific group codes over
-        # broad section/class/subclass headers
-        code_lengths = df["class_code"].str.replace(" ", "").str.len()
-        depth_bonus = 1.0 + (code_lengths / code_lengths.max()) * 0.5
-        weighted_sims = sims * depth_bonus.values
-
-        # Aggregate scores by main group
-        group_scores = Counter()
-        for i, score in enumerate(weighted_sims):
-            if score > 0.01:
-                rolled = roll_up_to_main_group(df.iloc[i]["class_code"])
-                group_scores[rolled] += score
-
-        if group_scores:
-            return [item[0] for item in group_scores.most_common(4)]
-    except Exception as e:
-        print(f"Engine 2 local TF-IDF search error: {e}")
-
-    return []
+    index = _load_local_index(csv_path)
+    return index.search([expanded_summary])[0] if index is not None else []
 
 
 # ---------------------------------------------------------------------------

@@ -122,3 +122,7 @@ smart-patent/
 - Keep `template.docx` in the root of your project directory; otherwise, the report generator will fail.
 - NLTK datasets (used for tokenization) download silently the first time the app is run.
 - When saving to the database, a local `patents.db` file will automatically be created in the root folder.
+
+## Independent data platforms extension
+
+The [batch classification API, evaluation results and reproduction commands](DATA_PLATFORMS.md) extend the public project after the internship.

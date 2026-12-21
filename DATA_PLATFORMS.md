@@ -85,4 +85,4 @@ The quality check masks literal IPC codes and compares suggestions against the r
 
 1. The [IPC ranking experiment](IPC_RANKING.md) compared sum, maximum and strongest-three aggregation. The selected rule reached 117 top-one and 304 top-four hits on 3,000 fresh patents. Before deployment, diagnose misses and test stronger retrieval methods on development data with a separate fresh holdout.
 2. Add CI for the API contract, batch retry behavior and stored-metric checks. Keep full Parquet benchmarking a separate job so routine changes stay quick to verify.
-3. Build a partitioned PySpark Parquet reader and writer that applies the same frozen index once per worker. Compare output parity, time, memory and throughput with the single-machine baseline on multiple pinned shards. Record actual executor count and hardware before making a distributed-processing claim.
+3. The [PySpark pipeline](SPARK_PIPELINE.md) processes public Parquet with the shared index and matched the existing batch job on 9,131 publications. The recorded experiment used four local Spark task slots on one Mac.

@@ -1,0 +1,32 @@
+{
+  "records": 9131,
+  "source_sha256": "af62fb4a29b1ae19bf09afb975a39b600e96e3d7255441f00d6494f2b5874151",
+  "input_jsonl_sha256": "0c04a06b9cd46eecf1af98cac59c6a5960a05eec782891097606b765e4f0a9c4",
+  "ordered_codes_match_by_publication_id": true,
+  "output_sha256": "6bb7f4de7f3bddbb52857386a47a08884fbee3846c2239d8d7fd0b0b1160aa9c",
+  "preparation_seconds": 1.7340871659689583,
+  "spark_local_slots": 4,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.3",
+  "java": "25.0.2",
+  "versions": {
+    "pyspark": "4.2.0",
+    "pyarrow": "24.0.0",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.0",
+    "numpy": "2.5.1",
+    "pandas": "2.3.2"
+  },
+  "elapsed_seconds": {
+    "jsonl": [
+      22.517232417012565,
+      23.5161253749975,
+      22.843458458955865
+    ],
+    "spark": [
+      10.007284499995876,
+      6.970896874961909,
+      6.7373604999738745
+    ]
+  }
+}

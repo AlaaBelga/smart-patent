@@ -8,6 +8,7 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import normalize
 
+MIN_SCORE = 0.01
 RANKINGS = ("sum", "max", "top3")
 DEFINITIONS = Path(__file__).resolve().parents[2] / "classes" / "ipc_definitions.csv"
 
@@ -39,22 +40,32 @@ class LocalIndex:
         """Score all methods against the same sparse definition matches."""
         return self._rank(texts, RANKINGS)
 
-    def _rank(self, texts, rankings):
+    def definition_scores(self, texts):
+        """Return sparse scores in index order, before the score threshold."""
         # Match sklearn cosine_similarity's second normalization. Its rounding
         # matters when different IPC groups tie at the edge of the top four.
         queries = normalize(self.vectorizer.transform(texts), copy=False)
         scores = (queries @ self.postings).tocsr()
         scores.sort_indices()  # legacy ranking resolves ties by first CSV occurrence
-        output = []
         for start, stop in zip(scores.indptr[:-1], scores.indptr[1:]):
             indices = scores.indices[start:stop]
             weights = scores.data[start:stop] * self.depth_bonus[indices]
-            matches = [(self.groups[i], w) for i, w in zip(indices, weights) if w > 0.01]
+            yield indices, weights
+
+    def _rank(self, texts, rankings):
+        output = []
+        for indices, weights in self.definition_scores(texts):
+            matches = [(self.groups[i], w) for i, w in zip(indices, weights) if w > MIN_SCORE]
             output.append({method: _rank_groups(matches, method) for method in rankings})
         return output
 
 
 def _rank_groups(matches, ranking):
+    return [group for group, _ in group_scores(matches, ranking).most_common(4)]
+
+
+def group_scores(matches, ranking):
+    """Aggregate qualifying definition matches, retaining CSV tie order."""
     scores = Counter()
     if ranking == "top3":
         best = {}
@@ -71,4 +82,4 @@ def _rank_groups(matches, ranking):
     else:
         for group, score in matches:
             scores[group] += score
-    return [group for group, _ in scores.most_common(4)]
+    return scores

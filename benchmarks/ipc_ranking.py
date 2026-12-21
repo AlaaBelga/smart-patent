@@ -99,6 +99,21 @@ def cohort(path, size, excluded_ids, excluded_families, excluded_texts):
     raise ValueError(f"expected {size} eligible patents, found {len(chosen)}")
 
 
+def holdout_cohort(dev_shard, test_shard, dev, ids, families, texts):
+    dev_families = {str(r["family_id"]) for r in records(dev_shard) if r["family_id"]}
+    test = cohort(test_shard, TEST_SIZE, ids | {r["id"] for r in dev}, families | dev_families,
+                  texts | {text_key(r["text"]) for r in dev})
+    overlap = {
+        "family_ids_with_any_development_shard_row": len({r["family"] for r in test} & dev_families),
+        "selected_publication_ids": len({r["id"] for r in test} & {r["id"] for r in dev}),
+        "selected_exact_normalized_abstracts": len({text_key(r["text"]) for r in test} &
+                                                   {text_key(r["text"]) for r in dev}),
+    }
+    if any(overlap.values()):
+        raise ValueError(f"development/test overlap: {overlap}")
+    return test, overlap
+
+
 def evaluate(rows, methods):
     index = LocalIndex()
     hits = {m: {"top1": 0, "top4": 0} for m in methods}
@@ -163,17 +178,7 @@ def main():
         parser.error("selection was recorded with different data or dependencies")
     if selected["cohort_sha256"] != sha256(json.dumps(dev, sort_keys=True).encode()).hexdigest():
         parser.error("development cohort differs from the frozen selection")
-    dev_families = {str(r["family_id"]) for r in records(args.dev_shard) if r["family_id"]}
-    test = cohort(args.test_shard, TEST_SIZE, ids | {r["id"] for r in dev}, families | dev_families,
-                  texts | {text_key(r["text"]) for r in dev})
-    overlap = {
-        "family_ids_with_any_development_shard_row": len({r["family"] for r in test} & dev_families),
-        "selected_publication_ids": len({r["id"] for r in test} & {r["id"] for r in dev}),
-        "selected_exact_normalized_abstracts": len({text_key(r["text"]) for r in test} &
-                                                   {text_key(r["text"]) for r in dev}),
-    }
-    if any(overlap.values()):
-        raise ValueError(f"development/test overlap: {overlap}")
+    test, overlap = holdout_cohort(args.dev_shard, args.test_shard, dev, ids, families, texts)
     outcome = evaluate(test, (selected["winner"],))
     print(json.dumps(dict(provenance, **outcome, selection_sha256=digest(args.selection),
                           dataset=EXTRA_DATASET, revision=EXTRA_REVISION, source_shard=TEST_SHARD,

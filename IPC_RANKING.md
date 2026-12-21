@@ -16,7 +16,7 @@ The winning rule added 19 top-one and seven top-four matches on development data
 
 ## Fresh holdout
 
-On a previously unused public shard, the frozen rule ranked the primary group first for **117/3,000 (3.90%)** and put it in the top four for **304/3,000 (10.13%)**. Only the frozen rule was scored on the holdout, so the experiment estimates its retrieval quality on fresh data. The development comparison is the only measured difference versus the current rule.
+On a previously unused public shard, the frozen rule ranked the primary group first for **117/3,000 (3.90%)** and put it in the top four for **304/3,000 (10.13%)**. The first holdout run scored the frozen rule. A later [paired comparison and error audit](IPC_RANKING_DIAGNOSTICS.md) also scored the current rule on exactly the same publications and verified the original prediction fingerprint.
 
 The inputs had English, untruncated abstracts with 20 or more tokens and a unique recorded primary main group per publication. Full IPC-style group symbols were masked in the abstracts. Each sample kept one publication per family and normalized exact abstract. The holdout excludes families from the entire development source shard, selected development publications and normalized abstracts, and known IDs and available family IDs in earlier experiment manifests. There were zero overlapping family IDs, selected publication IDs, or selected normalized exact abstracts. Distinct families with paraphrased abstracts can still appear across splits.
 

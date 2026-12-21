@@ -1,0 +1,716 @@
+{
+  "publications": 3000,
+  "scores": {
+    "sum": {
+      "top1": {
+        "hits": 128,
+        "rate": 0.042666666666666665
+      },
+      "top4": {
+        "hits": 327,
+        "rate": 0.109
+      }
+    },
+    "top3": {
+      "top1": {
+        "hits": 117,
+        "rate": 0.039
+      },
+      "top4": {
+        "hits": 304,
+        "rate": 0.10133333333333333
+      }
+    }
+  },
+  "paired_outcomes": {
+    "top1": {
+      "neither": 2807,
+      "sum_only": 76,
+      "top3_only": 65,
+      "both": 52
+    },
+    "top4": {
+      "neither": 2555,
+      "both": 186,
+      "top3_only": 118,
+      "sum_only": 141
+    }
+  },
+  "top4_miss_breakdown": {
+    "sum": {
+      "qualified_but_outside_top4": 2248,
+      "no_positive_definition_similarity": 251,
+      "every_match_at_or_below_threshold": 50,
+      "group_absent_from_index": 124
+    },
+    "top3": {
+      "qualified_but_outside_top4": 2271,
+      "no_positive_definition_similarity": 251,
+      "every_match_at_or_below_threshold": 50,
+      "group_absent_from_index": 124
+    }
+  },
+  "shared_top4_miss_breakdown": {
+    "qualified_but_outside_top4": 2130,
+    "no_positive_definition_similarity": 251,
+    "every_match_at_or_below_threshold": 50,
+    "group_absent_from_index": 124
+  },
+  "missing_target_groups": {
+    "H01L 21/00": 26,
+    "G06K 9/00": 21,
+    "H01L 27/00": 14,
+    "H01L 23/00": 14,
+    "H04L 29/00": 11,
+    "H01L 29/00": 10,
+    "H01L 31/00": 8,
+    "H01L 51/00": 3,
+    "B01F 15/00": 2,
+    "H01L 33/00": 2,
+    "H01M 2/00": 2,
+    "B01F 7/00": 2,
+    "B60L 11/00": 1,
+    "A23L 3/00": 1,
+    "B01F 5/00": 1,
+    "G06F 19/00": 1,
+    "H01L 25/00": 1,
+    "B01F 13/00": 1,
+    "H05B 37/00": 1,
+    "B01F 11/00": 1,
+    "A23P 1/00": 1
+  },
+  "among_top4_misses": {
+    "sum": {
+      "another_assigned_group": 185,
+      "same_ipc_subclass": 474,
+      "same_ipc_section": 1754,
+      "ranks_5_to_10": 209
+    },
+    "top3": {
+      "another_assigned_group": 189,
+      "same_ipc_subclass": 433,
+      "same_ipc_section": 1779,
+      "ranks_5_to_10": 216
+    }
+  },
+  "among_qualified_top4_misses": {
+    "sum": {
+      "winning_qualifying_definitions": {
+        "n": 2248,
+        "median": 30.0
+      },
+      "target_qualifying_definitions": {
+        "n": 2248,
+        "median": 5.0
+      },
+      "target_to_winner_score_ratio": {
+        "n": 2248,
+        "median": 0.1135050760311708
+      },
+      "winner_has_more_qualifying_definitions": 2147,
+      "winner_has_stronger_peak": 1794
+    },
+    "top3": {
+      "winning_qualifying_definitions": {
+        "n": 2271,
+        "median": 8
+      },
+      "target_qualifying_definitions": {
+        "n": 2271,
+        "median": 5
+      },
+      "target_to_winner_score_ratio": {
+        "n": 2271,
+        "median": 0.23894884138397343
+      },
+      "winner_has_more_qualifying_definitions": 1437,
+      "winner_has_stronger_peak": 2223
+    }
+  },
+  "section_results": {
+    "sum": {
+      "A": {
+        "n": 462,
+        "top1": 21,
+        "top4": 49
+      },
+      "B": {
+        "n": 542,
+        "top1": 20,
+        "top4": 37
+      },
+      "C": {
+        "n": 298,
+        "top1": 13,
+        "top4": 39
+      },
+      "D": {
+        "n": 40,
+        "top1": 0,
+        "top4": 0
+      },
+      "E": {
+        "n": 119,
+        "top1": 1,
+        "top4": 9
+      },
+      "F": {
+        "n": 220,
+        "top1": 6,
+        "top4": 17
+      },
+      "G": {
+        "n": 763,
+        "top1": 39,
+        "top4": 105
+      },
+      "H": {
+        "n": 556,
+        "top1": 28,
+        "top4": 71
+      }
+    },
+    "top3": {
+      "A": {
+        "n": 462,
+        "top1": 9,
+        "top4": 32
+      },
+      "B": {
+        "n": 542,
+        "top1": 12,
+        "top4": 34
+      },
+      "C": {
+        "n": 298,
+        "top1": 25,
+        "top4": 42
+      },
+      "D": {
+        "n": 40,
+        "top1": 0,
+        "top4": 1
+      },
+      "E": {
+        "n": 119,
+        "top1": 3,
+        "top4": 11
+      },
+      "F": {
+        "n": 220,
+        "top1": 5,
+        "top4": 9
+      },
+      "G": {
+        "n": 763,
+        "top1": 38,
+        "top4": 117
+      },
+      "H": {
+        "n": 556,
+        "top1": 25,
+        "top4": 58
+      }
+    }
+  },
+  "prediction_trace_sha256": {
+    "sum": "79b447d82ef77437654fe2bf561c9d5d3e58f88d60ec4a8398b27158e9845485",
+    "top3": "6556b691c3de1d074759a3703d532a07be13489dbd5693ff5c795b498467310a"
+  },
+  "shared_miss_examples": {
+    "qualified_but_outside_top4": [
+      {
+        "publication": "CN-204073822-U",
+        "target": "B01D 53/00",
+        "abstract_excerpt": "The utility model relates to a kind of efficient liquid absorbent simultaneous SO_2 and NO removal device, the voltage-stabiliser tube comprising gas bomb and be connected by the first pressure-reducing valve with gas bomb, described voltage-stabiliser tube is connected with the first U-shaped differential manometer by the second pressure-reducing valve, and its tie point place is provided with the first point for me",
+        "suggestions": {
+          "sum": [
+            "H01H 33/00",
+            "H01S 3/00",
+            "G01N 25/00",
+            "F02M 26/00"
+          ],
+          "top3": [
+            "B22F 10/00",
+            "H01S 3/00",
+            "F16F 9/00",
+            "B64B 1/00"
+          ]
+        },
+        "target_rank": {
+          "sum": 15,
+          "top3": 15
+        },
+        "best_definitions": {
+          "B01D 53/00": {
+            "definition": "with gas-liquid contact",
+            "weighted_similarity": 0.19876449678102795,
+            "qualifying_definitions": 14
+          },
+          "H01H 33/00": {
+            "definition": "the fluid being air or gas",
+            "weighted_similarity": 0.194082608052927,
+            "qualifying_definitions": 34
+          },
+          "B22F 10/00": {
+            "definition": "of gas",
+            "weighted_similarity": 0.5195235719834773,
+            "qualifying_definitions": 5
+          }
+        },
+        "other_assigned_groups": []
+      },
+      {
+        "publication": "US-7003511-B1",
+        "target": "G06F 17/00",
+        "abstract_excerpt": "Method and system for identifying and characterizing publications containing a specified search-phrase, using number of, and relative frequency of, occurrences of the search-phrase (and, optionally, of synonym-phrases) in each publication to develop a measure of significance that represents the relevance of each identified publication (in which the specified search-phrase occurs) to the original search. The measure o",
+        "suggestions": {
+          "sum": [
+            "G06T 7/00",
+            "H04N 19/00",
+            "C04B 35/00",
+            "G06F 16/00"
+          ],
+          "top3": [
+            "G06T 7/00",
+            "H04N 19/00",
+            "G06F 16/00",
+            "G10L 15/00"
+          ]
+        },
+        "target_rank": {
+          "sum": 1214,
+          "top3": 1214
+        },
+        "best_definitions": {
+          "G06F 17/00": {
+            "definition": "Function evaluation by approximation methods, e.g. interpolation or extrapolation, smoothing or least mean square method",
+            "weighted_similarity": 0.019564172231768116,
+            "qualifying_definitions": 1
+          },
+          "G06T 7/00": {
+            "definition": "using full search",
+            "weighted_similarity": 0.5069614324108116,
+            "qualifying_definitions": 18
+          }
+        },
+        "other_assigned_groups": []
+      },
+      {
+        "publication": "US-10584266-B2",
+        "target": "C09G 1/00",
+        "abstract_excerpt": "The invention relates to a chemical-mechanical polishing composition comprising (a) ceria abrasive particles, (b) a cationic polymer, (c) a nonionic polymer comprising polyethylene glycol octadecyl ether, polyethylene glycol lauryl ether, polyethylene glycol oleyl ether, poly(ethylene)-co-poly(ethylene glycol), octylphenoxy poly(ethyleneoxy)ethanol, or a combination thereof, (d) a saturated monoacid, and (e) an aqueo",
+        "suggestions": {
+          "sum": [
+            "C08L 23/00",
+            "A61K 6/00",
+            "A61K 31/00",
+            "C07C 43/00"
+          ],
+          "top3": [
+            "C08L 23/00",
+            "A61K 31/00",
+            "C09D 123/00",
+            "C09J 123/00"
+          ]
+        },
+        "target_rank": {
+          "sum": 99,
+          "top3": 41
+        },
+        "best_definitions": {
+          "C09G 1/00": {
+            "definition": "Other polishing compositions",
+            "weighted_similarity": 0.1242346820793334,
+            "qualifying_definitions": 3
+          },
+          "C08L 23/00": {
+            "definition": "Polyethylene",
+            "weighted_similarity": 0.4465880728448753,
+            "qualifying_definitions": 8
+          }
+        },
+        "other_assigned_groups": [
+          "B24B 37/00",
+          "H01L 21/00"
+        ]
+      }
+    ],
+    "no_positive_definition_similarity": [
+      {
+        "publication": "CN-113784271-A",
+        "target": "H04R 29/00",
+        "abstract_excerpt": "The application relates to a sound high-temperature protection method and a system, wherein the method is based on a sound control system, the sound control system comprises a control center and a plurality of sound devices, and the method comprises the following steps: the control center periodically acquires characteristic information of each sound equipment after the power amplifier is started, wherein the charact",
+        "suggestions": {
+          "sum": [
+            "F24H 15/00",
+            "F16H 61/00",
+            "H01M 10/00",
+            "H02J 3/00"
+          ],
+          "top3": [
+            "D06F 103/00",
+            "G01N 30/00",
+            "H01M 8/00",
+            "H04B 10/00"
+          ]
+        },
+        "target_rank": {
+          "sum": null,
+          "top3": null
+        },
+        "best_definitions": {
+          "H04R 29/00": null,
+          "F24H 15/00": {
+            "definition": "Temperature of the water",
+            "weighted_similarity": 0.2127677695556754,
+            "qualifying_definitions": 34
+          },
+          "D06F 103/00": {
+            "definition": "Temperature",
+            "weighted_similarity": 0.4419130851536583,
+            "qualifying_definitions": 5
+          }
+        },
+        "other_assigned_groups": [
+          "H04R 3/00"
+        ]
+      },
+      {
+        "publication": "WO-2005061612-A1",
+        "target": "C08L 101/00",
+        "abstract_excerpt": "Disclosed is an inorganic-organic composite flame retardant composition which contains an inorganic hydroxide having a polymer layer and an organic resin. The polymer layer is formed through graft polymerization and has an average thickness of not less than 3 nm. When a shaped article is formed by using such a composition, the shaped article can have a sufficient flame retardance while being prevented from decrease i",
+        "suggestions": {
+          "sum": [
+            "H01M 50/00",
+            "A61K 31/00",
+            "C08F 4/00",
+            "H01M 8/00"
+          ],
+          "top3": [
+            "C08F 4/00",
+            "C08K 7/00",
+            "C08G 65/00",
+            "C09D 7/00"
+          ]
+        },
+        "target_rank": {
+          "sum": null,
+          "top3": null
+        },
+        "best_definitions": {
+          "C08L 101/00": null,
+          "H01M 50/00": {
+            "definition": "Thickness",
+            "weighted_similarity": 0.1789751419375948,
+            "qualifying_definitions": 47
+          },
+          "C08F 4/00": {
+            "definition": "inorganic",
+            "weighted_similarity": 0.2665113617888223,
+            "qualifying_definitions": 11
+          }
+        },
+        "other_assigned_groups": [
+          "C08K 9/00",
+          "C08L 1/00",
+          "C08L 51/00"
+        ]
+      },
+      {
+        "publication": "CN-108264322-A",
+        "target": "C04B 28/00",
+        "abstract_excerpt": "The invention discloses a kind of fiber glass reinforcements and preparation method thereof, are related to glass-fibre technology field, include the raw material of following part meter\uff1a45 ~ 55 parts of glass fibre, 25 ~ 28 parts of modified carbon fiber, 15 ~ 20 parts of perlite, 10 ~ 16 parts of epoxy resin, 8 ~ 15 parts of toughening solvent, 5 ~ 10 parts of Ludox, 2 ~ 5 parts of graphene, 1 ~ 3 part of tungsten ",
+        "suggestions": {
+          "sum": [
+            "H01M 50/00",
+            "E04B 1/00",
+            "H01R 13/00",
+            "E02F 3/00"
+          ],
+          "top3": [
+            "A63H 3/00",
+            "C08K 7/00",
+            "E02F 3/00",
+            "C04B 14/00"
+          ]
+        },
+        "target_rank": {
+          "sum": null,
+          "top3": null
+        },
+        "best_definitions": {
+          "C04B 28/00": null,
+          "H01M 50/00": {
+            "definition": "Glass",
+            "weighted_similarity": 0.303499529334728,
+            "qualifying_definitions": 51
+          },
+          "A63H 3/00": {
+            "definition": "made of parts that can be put together",
+            "weighted_similarity": 0.5665415371785602,
+            "qualifying_definitions": 3
+          }
+        },
+        "other_assigned_groups": [
+          "C04B 111/00",
+          "C04B 14/00",
+          "C04B 20/00"
+        ]
+      }
+    ],
+    "every_match_at_or_below_threshold": [
+      {
+        "publication": "CN-110873648-A",
+        "target": "G01M 17/00",
+        "abstract_excerpt": "The invention discloses a connecting device for a body-in-white performance test, which comprises: the base is provided with a first connecting part for connecting with the test equipment; the swing arm is arranged on the base in a swinging mode around a first pivot axis; the top plate is connected with the swing arm and is provided with a second connecting part used for being connected with the damper base. Accordin",
+        "suggestions": {
+          "sum": [
+            "B60G 15/00",
+            "H01R 12/00",
+            "B60N 2/00",
+            "B60G 3/00"
+          ],
+          "top3": [
+            "B60G 15/00",
+            "G11C 29/00",
+            "H04B 17/00",
+            "E05D 7/00"
+          ]
+        },
+        "target_rank": {
+          "sum": null,
+          "top3": null
+        },
+        "best_definitions": {
+          "G01M 17/00": {
+            "definition": "Testing of vehicles (testing fluid tightness G01M0003000000; testing elastic properties of bodies or chassis, e.g. torsion-testing, G01M0005000000; testing alignment of vehicle headlight devices G01M0011060000; testing of engines G01M0015000000)",
+            "weighted_similarity": 0.005022885273783563,
+            "qualifying_definitions": 0
+          },
+          "B60G 15/00": {
+            "definition": "the damper being connected to the stub axle and the spring being arranged around the damper",
+            "weighted_similarity": 0.2556855726199367,
+            "qualifying_definitions": 7
+          }
+        },
+        "other_assigned_groups": []
+      },
+      {
+        "publication": "US-2017200245-A1",
+        "target": "G06Q 50/00",
+        "abstract_excerpt": "A system, method, and computer-readable medium are disclosed for performing an automated sales training activity operation, comprising: performing an assessment operation on an individual sales maker, the assessment operation ensuring the individual sales maker takes only the training needed by the individual sales maker; generating a unique personalized training plan for the individual sales maker; delivering traini",
+        "suggestions": {
+          "sum": [
+            "C04B 35/00",
+            "G06Q 30/00",
+            "H04H 60/00",
+            "H04N 21/00"
+          ],
+          "top3": [
+            "G06Q 30/00",
+            "H04H 60/00",
+            "A01G 13/00",
+            "G07C 1/00"
+          ]
+        },
+        "target_rank": {
+          "sum": null,
+          "top3": null
+        },
+        "best_definitions": {
+          "G06Q 50/00": {
+            "definition": "Information and communication technology [ICT] specially adapted for implementation of business processes of specific business sectors, e.g. utilities or tourism (healthcare informatics G16H)",
+            "weighted_similarity": 0.006154363714415628,
+            "qualifying_definitions": 0
+          },
+          "C04B 35/00": {
+            "definition": "based on oxides",
+            "weighted_similarity": 0.03951019586577971,
+            "qualifying_definitions": 49
+          },
+          "G06Q 30/00": {
+            "definition": "After-sales",
+            "weighted_similarity": 0.9456413598975493,
+            "qualifying_definitions": 2
+          }
+        },
+        "other_assigned_groups": [
+          "G06Q 10/00"
+        ]
+      },
+      {
+        "publication": "CN-204438678-U",
+        "target": "F26B 5/00",
+        "abstract_excerpt": "A kind of water-containing materials press drier, comprise hydraulic press, top board, upper filter plate, material cylinder, lower filter plate, bottom plate, lower joist, opening and closing strut beam, close cylinder strut beam, driven for opening and closing device, close cylinder driver, frame, hydraulic press is fixed in frame, hydraulic machine piston connecting rod is connected with top board, adopt hydraulic",
+        "suggestions": {
+          "sum": [
+            "F04B 1/00",
+            "B01D 25/00",
+            "H01M 50/00",
+            "B01D 46/00"
+          ],
+          "top3": [
+            "B01D 25/00",
+            "B01D 29/00",
+            "B01D 46/00",
+            "B01D 33/00"
+          ]
+        },
+        "target_rank": {
+          "sum": null,
+          "top3": null
+        },
+        "best_definitions": {
+          "F26B 5/00": {
+            "definition": "Drying solid materials or objects by processes not involving the application of heat (separating liquids from solids by straining B01D;replacing liquids in wet solids by other liquids, e.g. water by spirit, B01D0012000000;drying by electrophoresis B01J)",
+            "weighted_similarity": 0.00894977383743525,
+            "qualifying_definitions": 0
+          },
+          "F04B 1/00": {
+            "definition": "plate-like",
+            "weighted_similarity": 0.27585684764841645,
+            "qualifying_definitions": 36
+          },
+          "B01D 25/00": {
+            "definition": "Filter presses, i.e. of the plate or plate and frame type",
+            "weighted_similarity": 0.42733784369353117,
+            "qualifying_definitions": 15
+          }
+        },
+        "other_assigned_groups": [
+          "F26B 25/00"
+        ]
+      }
+    ],
+    "group_absent_from_index": [
+      {
+        "publication": "US-2020111680-A1",
+        "target": "H01L 21/00",
+        "abstract_excerpt": "An electronics package includes a multilayer interconnect structure comprising insulating substrate layers and conductor layers. The electronics package also includes an electrical component comprising I/O pads electrically coupled to the conductor layers and conductive through vias extending through at least two insulating substrate layers and electrically connected to at least a portion of the I/O pads. The conduct",
+        "suggestions": {
+          "sum": [
+            "G11B 7/00",
+            "H01M 50/00",
+            "H05B 3/00",
+            "G03G 5/00"
+          ],
+          "top3": [
+            "B61L 29/00",
+            "H01M 50/00",
+            "H05B 3/00",
+            "G11B 7/00"
+          ]
+        },
+        "target_rank": {
+          "sum": null,
+          "top3": null
+        },
+        "best_definitions": {
+          "H01L 21/00": null,
+          "G11B 7/00": {
+            "definition": "of layers other than recording layers",
+            "weighted_similarity": 0.23214108321378818,
+            "qualifying_definitions": 35
+          },
+          "B61L 29/00": {
+            "definition": "electrically",
+            "weighted_similarity": 0.2710497238045887,
+            "qualifying_definitions": 4
+          }
+        },
+        "other_assigned_groups": [
+          "H01L 23/00",
+          "H01L 25/00"
+        ]
+      },
+      {
+        "publication": "JP-2003273346-A",
+        "target": "H01L 21/00",
+        "abstract_excerpt": "&lt;P&gt;PROBLEM TO BE SOLVED: To provide a chip type semiconductor element capable of ensuring the wettability of the solder of a gate electrode even in a bonding processing temperature which is 630\u00b0C or more, and reducing the deterioration of a withstand voltage by suppressing the diffusion of aluminum as much as possible. &lt;P&gt;SOLUTION: This chip type semiconductor element and a method for manufacturing the ch",
+        "suggestions": {
+          "sum": [
+            "G03B 1/00",
+            "H02M 7/00",
+            "G03B 21/00",
+            "G11B 7/00"
+          ],
+          "top3": [
+            "G03B 21/00",
+            "G03B 19/00",
+            "G03B 17/00",
+            "G03B 1/00"
+          ]
+        },
+        "target_rank": {
+          "sum": null,
+          "top3": null
+        },
+        "best_definitions": {
+          "H01L 21/00": null,
+          "G03B 1/00": {
+            "definition": "Moving film strip by means which act on the film between the ends thereof",
+            "weighted_similarity": 0.26246807214374834,
+            "qualifying_definitions": 15
+          },
+          "G03B 21/00": {
+            "definition": "by prepared film",
+            "weighted_similarity": 0.3045291566480467,
+            "qualifying_definitions": 12
+          }
+        },
+        "other_assigned_groups": [
+          "H01L 29/00"
+        ]
+      },
+      {
+        "publication": "US-2020194499-A1",
+        "target": "H01L 27/00",
+        "abstract_excerpt": "An One-Time Programmable (OTP) memory is built in at least one of nano-wire structures. The OTP memory has a plurality of OTP cells. At least one of the OTP cells can have at least one resistive element and at least one nano-wires. The at least one resistive element can be built by an extended source/drain or a MOS gate. The at least one nano-wires can be built on an isolated structure that has at least one MOS gate ",
+        "suggestions": {
+          "sum": [
+            "G11C 11/00",
+            "H03K 17/00",
+            "H03K 3/00",
+            "H04N 19/00"
+          ],
+          "top3": [
+            "H01S 5/00",
+            "H03K 19/00",
+            "H10B 41/00",
+            "H10N 50/00"
+          ]
+        },
+        "target_rank": {
+          "sum": null,
+          "top3": null
+        },
+        "best_definitions": {
+          "H01L 27/00": null,
+          "G11C 11/00": {
+            "definition": "Power supply or voltage generation circuits, e.g. bias voltage generators, substrate voltage generators, back-up power, power control circuits",
+            "weighted_similarity": 0.16697983730367638,
+            "qualifying_definitions": 32
+          },
+          "H01S 5/00": {
+            "definition": "Structure or shape of the active region; Materials used for the active region",
+            "weighted_similarity": 0.5222444533400119,
+            "qualifying_definitions": 14
+          }
+        },
+        "other_assigned_groups": [
+          "G11C 11/00",
+          "G11C 13/00",
+          "G11C 17/00",
+          "H01L 45/00"
+        ]
+      }
+    ]
+  },
+  "cohort_sha256": "a82cf895db381059bfaf64f14f4e64ba919e5b126a703c20644f0b476e11acd3",
+  "overlap": {
+    "family_ids_with_any_development_shard_row": 0,
+    "selected_publication_ids": 0,
+    "selected_exact_normalized_abstracts": 0
+  }
+}

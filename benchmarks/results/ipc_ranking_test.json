@@ -1,0 +1,47 @@
+{
+  "development_shard_sha256": "af62fb4a29b1ae19bf09afb975a39b600e96e3d7255441f00d6494f2b5874151",
+  "ipc_csv_sha256": "c14beec3f51ef18162d5e27b4111c96aa28b75dd5db0087cc5166ab621daa270",
+  "versions": {
+    "numpy": "2.5.1",
+    "scipy": "1.18.0",
+    "pandas": "2.3.2",
+    "scikit-learn": "1.9.0",
+    "pyarrow": "24.0.0"
+  },
+  "publications": 3000,
+  "section_support": {
+    "A": 462,
+    "B": 542,
+    "C": 298,
+    "D": 40,
+    "E": 119,
+    "F": 220,
+    "G": 763,
+    "H": 556
+  },
+  "cohort_sha256": "a82cf895db381059bfaf64f14f4e64ba919e5b126a703c20644f0b476e11acd3",
+  "prediction_trace_sha256": "6556b691c3de1d074759a3703d532a07be13489dbd5693ff5c795b498467310a",
+  "scores": {
+    "top3": {
+      "top1": {
+        "hits": 117,
+        "rate": 0.039
+      },
+      "top4": {
+        "hits": 304,
+        "rate": 0.10133333333333333
+      }
+    }
+  },
+  "selection_sha256": "3dc9da9cf4f833b9552844d0be1e294723787fa5b0a71d3853fb95d1dc6ad54a",
+  "dataset": "labofsahil/patents-publications-dataset",
+  "revision": "4b67cee3bc34ec78f7d2173c227b6c827d038f20",
+  "source_shard": "patents-publications-000000000001.parquet",
+  "row_group": 0,
+  "projected_sha256": "6af13e27806c52d39f12385732c046eb2ff0602136e4e13eb0148812e761d6e0",
+  "overlap": {
+    "family_ids_with_any_development_shard_row": 0,
+    "selected_publication_ids": 0,
+    "selected_exact_normalized_abstracts": 0
+  }
+}

@@ -7,7 +7,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from src.classification.api import create_app
 from src.classification.batch import classify, InputError, MAX_BODY, MAX_RECORDS, process_file
-from src.classification.local_index import LocalIndex
+from src.classification.local_index import LocalIndex, _rank_groups
 
 
 class BatchTests(unittest.TestCase):
@@ -37,6 +37,20 @@ class BatchTests(unittest.TestCase):
             expected.append(sorted(totals, key=totals.get, reverse=True)[:4])
         self.assertEqual(self.index.search(texts), expected)
         self.assertEqual(expected[-2:], [["A01B", "A01C"], []])
+
+    def test_strongest_match_aggregations(self):
+        matches = (
+            [("many", 0.25)] * 6
+            + [("strongest", 0.9), ("three", 0.45), ("three", 0.4), ("three", 0.35)]
+        )
+        self.assertEqual(_rank_groups(matches, "sum"), ["many", "three", "strongest"])
+        self.assertEqual(_rank_groups(matches, "max"), ["strongest", "three", "many"])
+        self.assertEqual(_rank_groups(matches, "top3"), ["three", "strongest", "many"])
+        texts = ["spade", "battery", "zzzz"]
+        shared = self.index.compare_rankings(texts)
+        for method in ("sum", "max", "top3"):
+            self.assertEqual([r[method] for r in shared], self.index.search(texts, ranking=method))
+        self.assertEqual(self.index.search(texts), self.index.search(texts, ranking="sum"))
 
     def test_api_order_repeat_ids_and_unknown_text(self):
         records = [{"id": "x", "text": "battery"}, {"id": "x", "text": "zzzz"}]

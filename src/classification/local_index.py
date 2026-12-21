@@ -1,5 +1,6 @@
 """Offline IPC definition retrieval shared by the UI, API and batch job."""
 from collections import Counter
+from heapq import heappush, heapreplace
 from pathlib import Path
 import re
 
@@ -7,6 +8,7 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import normalize
 
+RANKINGS = ("sum", "max", "top3")
 DEFINITIONS = Path(__file__).resolve().parents[2] / "classes" / "ipc_definitions.csv"
 
 
@@ -27,8 +29,17 @@ class LocalIndex:
         self.depth_bonus = 1.0 + lengths / lengths.max() * 0.5
         self.groups = codes.map(roll_up_to_main_group).tolist()
 
-    def search(self, texts):
-        """Rank up to four codes per English input, preserving input and tie order."""
+    def search(self, texts, *, ranking="sum"):
+        """Rank up to four codes, preserving input order and CSV tie order."""
+        if ranking not in RANKINGS:
+            raise ValueError(f"unknown ranking: {ranking}")
+        return [result[ranking] for result in self._rank(texts, (ranking,))]
+
+    def compare_rankings(self, texts):
+        """Score all methods against the same sparse definition matches."""
+        return self._rank(texts, RANKINGS)
+
+    def _rank(self, texts, rankings):
         # Match sklearn cosine_similarity's second normalization. Its rounding
         # matters when different IPC groups tie at the edge of the top four.
         queries = normalize(self.vectorizer.transform(texts), copy=False)
@@ -36,11 +47,28 @@ class LocalIndex:
         scores.sort_indices()  # legacy ranking resolves ties by first CSV occurrence
         output = []
         for start, stop in zip(scores.indptr[:-1], scores.indptr[1:]):
-            totals = Counter()
             indices = scores.indices[start:stop]
             weights = scores.data[start:stop] * self.depth_bonus[indices]
-            for index, weight in zip(indices, weights):
-                if weight > 0.01:
-                    totals[self.groups[index]] += weight
-            output.append([group for group, _ in totals.most_common(4)])
+            matches = [(self.groups[i], w) for i, w in zip(indices, weights) if w > 0.01]
+            output.append({method: _rank_groups(matches, method) for method in rankings})
         return output
+
+
+def _rank_groups(matches, ranking):
+    scores = Counter()
+    if ranking == "top3":
+        best = {}
+        for group, score in matches:
+            heap = best.setdefault(group, [])
+            if len(heap) < 3:
+                heappush(heap, score)
+            elif score > heap[0]:
+                heapreplace(heap, score)
+        scores.update({group: sum(heap) for group, heap in best.items()})
+    elif ranking == "max":
+        for group, score in matches:
+            scores[group] = max(scores[group], score)
+    else:
+        for group, score in matches:
+            scores[group] += score
+    return [group for group, _ in scores.most_common(4)]

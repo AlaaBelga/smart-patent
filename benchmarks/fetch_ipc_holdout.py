@@ -35,7 +35,7 @@ def fetch(header):
     return start, size, data
 
 
-def download(destination):
+def download(destination, row_group=TEST_ROW_GROUP):
     start, size, footer = fetch("-1048576")
     with TemporaryDirectory(dir=destination.parent) as directory:
         sparse = Path(directory) / "source.parquet"
@@ -44,7 +44,7 @@ def download(destination):
             stream.seek(start)
             stream.write(footer)
         with pq.ParquetFile(sparse) as source:
-            group = source.metadata.row_group(TEST_ROW_GROUP)
+            group = source.metadata.row_group(row_group)
             ranges = []
             for i in range(group.num_columns):
                 column = group.column(i)
@@ -62,18 +62,19 @@ def download(destination):
                 stream.seek(offset)
                 stream.write(data)
         with pq.ParquetFile(sparse) as source:
-            table = source.read_row_group(TEST_ROW_GROUP, columns=COLUMNS)
+            table = source.read_row_group(row_group, columns=COLUMNS)
         projected = Path(directory) / "projected.parquet"
         pq.write_table(table, projected)
         projected.replace(destination)
-    print(f"Saved {table.num_rows:,} public rows from pinned row group {TEST_ROW_GROUP}")
+    print(f"Saved {table.num_rows:,} public rows from pinned row group {row_group}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--row-group", type=int, default=TEST_ROW_GROUP)
     args = parser.parse_args()
-    download(args.output)
+    download(args.output, args.row_group)
 
 
 if __name__ == "__main__":

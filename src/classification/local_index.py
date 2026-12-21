@@ -19,16 +19,22 @@ def roll_up_to_main_group(code):
 
 
 class LocalIndex:
-    def __init__(self, path=DEFINITIONS):
+    def __init__(self, path=DEFINITIONS, *, parent_titles=None):
         self.frame = pd.read_csv(path)
         self.frame["definition_clean"] = self.frame["definition"].fillna("").astype(str).str.lower()
+        codes = self.frame["class_code"]
+        self.groups = codes.map(roll_up_to_main_group).tolist()
+        if parent_titles is not None:
+            self.frame["definition_clean"] = [
+                f"{parent_titles[group]} {text}" if group in parent_titles and
+                parent_titles[group] != text else text
+                for group, text in zip(self.groups, self.frame["definition_clean"], strict=True)
+            ]
         self.vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2))
         self.matrix = self.vectorizer.fit_transform(self.frame["definition_clean"])
         self.postings = normalize(self.matrix).T.tocsr()
-        codes = self.frame["class_code"]
         lengths = codes.str.replace(" ", "").str.len().to_numpy()
         self.depth_bonus = 1.0 + lengths / lengths.max() * 0.5
-        self.groups = codes.map(roll_up_to_main_group).tolist()
 
     def search(self, texts, *, ranking="sum"):
         """Rank up to four codes, preserving input order and CSV tie order."""

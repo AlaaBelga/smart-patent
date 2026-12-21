@@ -38,6 +38,12 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(self.index.search(texts), expected)
         self.assertEqual(expected[-2:], [["A01B", "A01C"], []])
 
+    def test_parent_title_adds_main_group_context(self):
+        csv = Path(self.temp.name) / "definitions.csv"
+        self.assertEqual(self.index.search(["electrochemical storage"]), [[]])
+        enriched = LocalIndex(csv, parent_titles={"H01M 10/00": "electrochemical storage"})
+        self.assertEqual(enriched.search(["electrochemical storage"]), [["H01M 10/00"]])
+
     def test_strongest_match_aggregations(self):
         matches = (
             [("many", 0.25)] * 6

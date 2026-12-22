@@ -1,0 +1,80 @@
+{
+  "cohort_sha256": "9dc2e9b5a8780c1f76d388fae116d35e8c24e4f97b25ea952b92d8f46ee352ff",
+  "development_results_sha256": "d0bbacd536d9853afb9f9107006db573a273562b04dabe80a8296dfe99f7e76a",
+  "ipc_csv_sha256": "c14beec3f51ef18162d5e27b4111c96aa28b75dd5db0087cc5166ab621daa270",
+  "overlap": {
+    "development_families": 0,
+    "previous_holdout_families": 0,
+    "prior_cohort_abstracts": 0,
+    "prior_shard_publications": 0
+  },
+  "paired": {
+    "top1": {
+      "both": 61,
+      "current_only": 76,
+      "neither": 2819,
+      "parent_only": 44
+    },
+    "top4": {
+      "both": 156,
+      "current_only": 179,
+      "neither": 2552,
+      "parent_only": 113
+    },
+    "top50": {
+      "both": 728,
+      "current_only": 300,
+      "neither": 1752,
+      "parent_only": 220
+    }
+  },
+  "predictions_sha256": "a08399bfeaec3e15334c9745fe28b5aff3c204c073c2b67e316a89576e14cfd6",
+  "projected_sha256": "c58541c208711d8c4a76bab6a9da75ef40f1c32c48d63738436ca382bb932d84",
+  "publications": 3000,
+  "revision": "4b67cee3bc34ec78f7d2173c227b6c827d038f20",
+  "row_group": 1,
+  "scores": {
+    "top1": {
+      "current": {
+        "hits": 137,
+        "rate": 0.04566666666666667
+      },
+      "parent_titles": {
+        "hits": 105,
+        "rate": 0.035
+      }
+    },
+    "top4": {
+      "current": {
+        "hits": 335,
+        "rate": 0.11166666666666666
+      },
+      "parent_titles": {
+        "hits": 269,
+        "rate": 0.08966666666666667
+      }
+    },
+    "top50": {
+      "current": {
+        "hits": 1028,
+        "rate": 0.3426666666666667
+      },
+      "parent_titles": {
+        "hits": 948,
+        "rate": 0.316
+      }
+    }
+  },
+  "source_shard": "patents-publications-000000000001.parquet",
+  "title_count": 7668,
+  "title_list_sha256": {
+    "EN_ipc_section_A_title_list_20260101.txt": "630b89ac124b90fcbcf58f2fe7ce34618daa8151b114bc5cd53b2c53c045d445",
+    "EN_ipc_section_B_title_list_20260101.txt": "fb11e6ce68ab6bef705ca9dcfcb93c0b4718ba7af26c2684048d9c831f797ca2",
+    "EN_ipc_section_C_title_list_20260101.txt": "983db1011019831fb0e8155823cae71800d19e3aa7758d97dbed5b0133404f37",
+    "EN_ipc_section_D_title_list_20260101.txt": "8b5ae5104f4f4c587bd949e752d79083e71c7ffc68d9eecc21eb6fc80a83aa83",
+    "EN_ipc_section_E_title_list_20260101.txt": "6f3ece78eb886d90f8b89177746b843edf4a0a1a991257e0c54a090eef9036be",
+    "EN_ipc_section_F_title_list_20260101.txt": "2a510ff529db4893e4fc6b5e0a5a77f50e4bd5a3f4f146d543d1390b70e75a13",
+    "EN_ipc_section_G_title_list_20260101.txt": "c30e4cd615c51345da8af8a30296bfe899f0eb3d125de4b337139207b7b7755e",
+    "EN_ipc_section_H_title_list_20260101.txt": "04a70793b3870905868ac622a49c31b8b5448d0aeda31d11bfd9c6b524597fd1"
+  }
+}

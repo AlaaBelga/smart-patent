@@ -1,0 +1,58 @@
+{
+  "development_shard_sha256": "af62fb4a29b1ae19bf09afb975a39b600e96e3d7255441f00d6494f2b5874151",
+  "ipc_csv_sha256": "c14beec3f51ef18162d5e27b4111c96aa28b75dd5db0087cc5166ab621daa270",
+  "versions": {
+    "numpy": "2.5.1",
+    "scipy": "1.18.0",
+    "pandas": "2.3.2",
+    "scikit-learn": "1.9.0",
+    "pyarrow": "24.0.0"
+  },
+  "publications": 2000,
+  "section_support": {
+    "A": 289,
+    "B": 348,
+    "C": 266,
+    "D": 22,
+    "E": 89,
+    "F": 164,
+    "G": 483,
+    "H": 339
+  },
+  "cohort_sha256": "bd16e9f55d68389eb852ff55860862e2ed8758881b531874b7359595da286b20",
+  "prediction_trace_sha256": "a925a80d589b29bd13551a3adb965c5e797f571114b148cd100e641c329b63bb",
+  "scores": {
+    "sum": {
+      "top1": {
+        "hits": 79,
+        "rate": 0.0395
+      },
+      "top4": {
+        "hits": 226,
+        "rate": 0.113
+      }
+    },
+    "max": {
+      "top1": {
+        "hits": 46,
+        "rate": 0.023
+      },
+      "top4": {
+        "hits": 140,
+        "rate": 0.07
+      }
+    },
+    "top3": {
+      "top1": {
+        "hits": 98,
+        "rate": 0.049
+      },
+      "top4": {
+        "hits": 233,
+        "rate": 0.1165
+      }
+    }
+  },
+  "winner": "top3",
+  "rule": "maximize development top-4, then top-1, then sum/max/top3 order"
+}

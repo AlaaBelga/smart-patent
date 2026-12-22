@@ -8,6 +8,14 @@
 
 An intelligent, full-stack Streamlit application designed for enterprise-grade patent extraction, analysis, and metadata logging. 
 
+## Data platform extensions
+
+- [Offline batch classification and Flask API](DATA_PLATFORMS.md)
+- [PySpark patent classification and output parity benchmark](SPARK_PIPELINE.md)
+- [IPC ranking experiments on public patents](IPC_RANKING.md)
+- [PatentSBERTa and TF-IDF automotive routing evaluation](experiments/patent_transformer/top3_replay.md)
+- [Annual IPC trends with Hadoop, HDFS, YARN, and MapReduce](hadoop-patent-analytics/README.md)
+
 ## 💡 Why this project?
 Patent assessment is often manual and time-consuming. This project automates extraction, classification, summarization, and report generation to accelerate engineering review workflows while keeping classification available offline.
 
@@ -122,3 +130,7 @@ smart-patent/
 - Keep `template.docx` in the root of your project directory; otherwise, the report generator will fail.
 - NLTK datasets (used for tokenization) download silently the first time the app is run.
 - When saving to the database, a local `patents.db` file will automatically be created in the root folder.
+
+## Independent data platforms extension
+
+The [batch classification API, evaluation results and reproduction commands](DATA_PLATFORMS.md) extend the public project after the internship.

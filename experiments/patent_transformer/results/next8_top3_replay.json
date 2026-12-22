@@ -1,0 +1,1308 @@
+{
+  "hits": {
+    "top_1": 209,
+    "top_3": 249
+  },
+  "count": 256,
+  "accuracy": 0.81640625,
+  "macro_precision": 0.7933989621489621,
+  "macro_recall": 0.8068897768897769,
+  "macro_f1": 0.7979661054698537,
+  "agreed_top1": 239,
+  "runtime": {
+    "device": "cpu",
+    "local_checkpoint_sha256": "930ede681b57524638b5934abc9098988431b387c0e2674ce1859a4e427fd0a5"
+  },
+  "quantization_backend": "qnnpack",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.8.0",
+    "torch": "2.8.0",
+    "transformers": "4.51.3",
+    "pyarrow": "20.0.0"
+  },
+  "source_artifact_sha256": "8ca1826c3aa430b7664c331e4a7a7daa889b4887e4b1d43df1bd0980adc18f19",
+  "ranked_labels": [
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "EV and batteries"
+    ],
+    [
+      "Powertrain",
+      "Brakes and suspension",
+      "Thermal management"
+    ],
+    [
+      "Driver assistance",
+      "EV and batteries",
+      "Brakes and suspension"
+    ],
+    [
+      "Brakes and suspension",
+      "Powertrain",
+      "Thermal management"
+    ],
+    [
+      "Occupant safety",
+      "Body and manufacturing",
+      "Vehicle electronics"
+    ],
+    [
+      "Brakes and suspension",
+      "EV and batteries",
+      "Powertrain"
+    ],
+    [
+      "Vehicle electronics",
+      "Occupant safety",
+      "Powertrain"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "EV and batteries"
+    ],
+    [
+      "Body and manufacturing",
+      "Brakes and suspension",
+      "EV and batteries"
+    ],
+    [
+      "Powertrain",
+      "EV and batteries",
+      "Thermal management"
+    ],
+    [
+      "Brakes and suspension",
+      "Driver assistance",
+      "Occupant safety"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "Brakes and suspension"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "Body and manufacturing",
+      "Powertrain",
+      "Vehicle electronics"
+    ],
+    [
+      "Thermal management",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "Thermal management",
+      "EV and batteries",
+      "Powertrain"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "EV and batteries"
+    ],
+    [
+      "Driver assistance",
+      "Brakes and suspension",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Thermal management",
+      "Powertrain"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Driver assistance",
+      "EV and batteries",
+      "Vehicle electronics"
+    ],
+    [
+      "Brakes and suspension",
+      "Thermal management",
+      "Occupant safety"
+    ],
+    [
+      "EV and batteries",
+      "Thermal management",
+      "Vehicle electronics"
+    ],
+    [
+      "Body and manufacturing",
+      "Thermal management",
+      "Vehicle electronics"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "Thermal management",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "EV and batteries",
+      "Driver assistance",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "Thermal management"
+    ],
+    [
+      "Brakes and suspension",
+      "Driver assistance",
+      "Vehicle electronics"
+    ],
+    [
+      "Body and manufacturing",
+      "Occupant safety",
+      "Vehicle electronics"
+    ],
+    [
+      "EV and batteries",
+      "Occupant safety",
+      "Body and manufacturing"
+    ],
+    [
+      "EV and batteries",
+      "Thermal management",
+      "Brakes and suspension"
+    ],
+    [
+      "EV and batteries",
+      "Powertrain",
+      "Thermal management"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Driver assistance"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Thermal management",
+      "Vehicle electronics"
+    ],
+    [
+      "Powertrain",
+      "Vehicle electronics",
+      "Driver assistance"
+    ],
+    [
+      "Brakes and suspension",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "Driver assistance",
+      "Brakes and suspension",
+      "Powertrain"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Brakes and suspension",
+      "Body and manufacturing",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Body and manufacturing",
+      "Vehicle electronics"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Body and manufacturing",
+      "Powertrain",
+      "Thermal management"
+    ],
+    [
+      "Thermal management",
+      "Body and manufacturing",
+      "Vehicle electronics"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "Occupant safety"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Occupant safety"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "Body and manufacturing",
+      "EV and batteries",
+      "Vehicle electronics"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Vehicle electronics",
+      "Driver assistance",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Driver assistance",
+      "Powertrain",
+      "EV and batteries"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Driver assistance",
+      "Powertrain"
+    ],
+    [
+      "Vehicle electronics",
+      "Thermal management",
+      "Driver assistance"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "EV and batteries",
+      "Body and manufacturing",
+      "Vehicle electronics"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Driver assistance",
+      "Occupant safety",
+      "Body and manufacturing"
+    ],
+    [
+      "Thermal management",
+      "Body and manufacturing",
+      "Vehicle electronics"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Occupant safety"
+    ],
+    [
+      "Vehicle electronics",
+      "Driver assistance",
+      "Thermal management"
+    ],
+    [
+      "Body and manufacturing",
+      "Brakes and suspension",
+      "Vehicle electronics"
+    ],
+    [
+      "Powertrain",
+      "Body and manufacturing",
+      "EV and batteries"
+    ],
+    [
+      "Brakes and suspension",
+      "Driver assistance",
+      "EV and batteries"
+    ],
+    [
+      "Driver assistance",
+      "EV and batteries",
+      "Powertrain"
+    ],
+    [
+      "Vehicle electronics",
+      "Driver assistance",
+      "Powertrain"
+    ],
+    [
+      "Vehicle electronics",
+      "Driver assistance",
+      "Body and manufacturing"
+    ],
+    [
+      "Thermal management",
+      "EV and batteries",
+      "Powertrain"
+    ],
+    [
+      "Driver assistance",
+      "EV and batteries",
+      "Brakes and suspension"
+    ],
+    [
+      "EV and batteries",
+      "Powertrain",
+      "Vehicle electronics"
+    ],
+    [
+      "Vehicle electronics",
+      "Driver assistance",
+      "Brakes and suspension"
+    ],
+    [
+      "Driver assistance",
+      "EV and batteries",
+      "Powertrain"
+    ],
+    [
+      "Vehicle electronics",
+      "Powertrain",
+      "Body and manufacturing"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Powertrain",
+      "Body and manufacturing",
+      "Vehicle electronics"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Driver assistance"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Powertrain",
+      "Driver assistance"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Thermal management",
+      "EV and batteries",
+      "Driver assistance"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "EV and batteries"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "Powertrain",
+      "Brakes and suspension",
+      "Vehicle electronics"
+    ],
+    [
+      "EV and batteries",
+      "Driver assistance",
+      "Vehicle electronics"
+    ],
+    [
+      "Vehicle electronics",
+      "EV and batteries",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Driver assistance",
+      "Powertrain"
+    ],
+    [
+      "Driver assistance",
+      "EV and batteries",
+      "Powertrain"
+    ],
+    [
+      "Occupant safety",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Brakes and suspension",
+      "EV and batteries",
+      "Driver assistance"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Driver assistance"
+    ],
+    [
+      "EV and batteries",
+      "Driver assistance",
+      "Thermal management"
+    ],
+    [
+      "Brakes and suspension",
+      "Driver assistance",
+      "Powertrain"
+    ],
+    [
+      "Vehicle electronics",
+      "Driver assistance",
+      "Powertrain"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Brakes and suspension",
+      "EV and batteries",
+      "Thermal management"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "Thermal management",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "EV and batteries",
+      "Driver assistance",
+      "Powertrain"
+    ],
+    [
+      "Driver assistance",
+      "Occupant safety",
+      "Brakes and suspension"
+    ],
+    [
+      "Brakes and suspension",
+      "Driver assistance",
+      "EV and batteries"
+    ],
+    [
+      "Thermal management",
+      "EV and batteries",
+      "Vehicle electronics"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Brakes and suspension",
+      "Powertrain",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Powertrain",
+      "Brakes and suspension"
+    ],
+    [
+      "Vehicle electronics",
+      "Brakes and suspension",
+      "Body and manufacturing"
+    ],
+    [
+      "Brakes and suspension",
+      "Body and manufacturing",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Thermal management",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Powertrain",
+      "Occupant safety"
+    ],
+    [
+      "Brakes and suspension",
+      "Body and manufacturing",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "Driver assistance",
+      "EV and batteries",
+      "Brakes and suspension"
+    ],
+    [
+      "Powertrain",
+      "Thermal management",
+      "Vehicle electronics"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "Powertrain"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Occupant safety"
+    ],
+    [
+      "Powertrain",
+      "EV and batteries",
+      "Vehicle electronics"
+    ],
+    [
+      "EV and batteries",
+      "Thermal management",
+      "Vehicle electronics"
+    ],
+    [
+      "Powertrain",
+      "Thermal management",
+      "Driver assistance"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "Occupant safety"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Body and manufacturing",
+      "Brakes and suspension",
+      "Powertrain"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Thermal management",
+      "EV and batteries",
+      "Brakes and suspension"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "Brakes and suspension",
+      "Powertrain",
+      "Driver assistance"
+    ],
+    [
+      "Driver assistance",
+      "EV and batteries",
+      "Brakes and suspension"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Occupant safety"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Vehicle electronics",
+      "Powertrain",
+      "Body and manufacturing"
+    ],
+    [
+      "Vehicle electronics",
+      "Driver assistance",
+      "Occupant safety"
+    ],
+    [
+      "EV and batteries",
+      "Driver assistance",
+      "Vehicle electronics"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "Brakes and suspension"
+    ],
+    [
+      "Powertrain",
+      "EV and batteries",
+      "Driver assistance"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Driver assistance"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Driver assistance"
+    ],
+    [
+      "Driver assistance",
+      "Powertrain",
+      "Occupant safety"
+    ],
+    [
+      "Thermal management",
+      "Body and manufacturing",
+      "EV and batteries"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "Powertrain",
+      "Brakes and suspension",
+      "Vehicle electronics"
+    ],
+    [
+      "Driver assistance",
+      "EV and batteries",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Driver assistance"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "EV and batteries",
+      "Body and manufacturing",
+      "Vehicle electronics"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "Occupant safety"
+    ],
+    [
+      "Body and manufacturing",
+      "Thermal management",
+      "Vehicle electronics"
+    ],
+    [
+      "Brakes and suspension",
+      "Driver assistance",
+      "Vehicle electronics"
+    ],
+    [
+      "Brakes and suspension",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "Brakes and suspension",
+      "Body and manufacturing",
+      "Occupant safety"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "EV and batteries"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "EV and batteries"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Powertrain",
+      "Thermal management"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Driver assistance",
+      "EV and batteries",
+      "Brakes and suspension"
+    ],
+    [
+      "Occupant safety",
+      "Thermal management",
+      "Body and manufacturing"
+    ],
+    [
+      "Vehicle electronics",
+      "Driver assistance",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Body and manufacturing",
+      "Brakes and suspension"
+    ],
+    [
+      "Driver assistance",
+      "EV and batteries",
+      "Vehicle electronics"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "Thermal management"
+    ],
+    [
+      "Driver assistance",
+      "Brakes and suspension",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Body and manufacturing",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Body and manufacturing",
+      "Powertrain"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Body and manufacturing",
+      "Driver assistance",
+      "Vehicle electronics"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Occupant safety",
+      "Body and manufacturing",
+      "Vehicle electronics"
+    ],
+    [
+      "Brakes and suspension",
+      "EV and batteries",
+      "Vehicle electronics"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Driver assistance"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "EV and batteries"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Thermal management",
+      "Occupant safety"
+    ],
+    [
+      "EV and batteries",
+      "Body and manufacturing",
+      "Vehicle electronics"
+    ],
+    [
+      "Vehicle electronics",
+      "Driver assistance",
+      "Occupant safety"
+    ],
+    [
+      "Thermal management",
+      "EV and batteries",
+      "Driver assistance"
+    ],
+    [
+      "EV and batteries",
+      "Powertrain",
+      "Brakes and suspension"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Vehicle electronics",
+      "EV and batteries",
+      "Brakes and suspension"
+    ],
+    [
+      "Vehicle electronics",
+      "Powertrain",
+      "EV and batteries"
+    ],
+    [
+      "Thermal management",
+      "Driver assistance",
+      "Brakes and suspension"
+    ],
+    [
+      "Thermal management",
+      "Brakes and suspension",
+      "EV and batteries"
+    ],
+    [
+      "Thermal management",
+      "Body and manufacturing",
+      "Brakes and suspension"
+    ],
+    [
+      "EV and batteries",
+      "Driver assistance",
+      "Thermal management"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Thermal management",
+      "Brakes and suspension",
+      "Occupant safety"
+    ],
+    [
+      "EV and batteries",
+      "Driver assistance",
+      "Powertrain"
+    ],
+    [
+      "Brakes and suspension",
+      "EV and batteries",
+      "Powertrain"
+    ],
+    [
+      "Brakes and suspension",
+      "Occupant safety",
+      "Powertrain"
+    ],
+    [
+      "Body and manufacturing",
+      "Brakes and suspension",
+      "Vehicle electronics"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "Brakes and suspension"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "Occupant safety"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "EV and batteries"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Thermal management",
+      "Body and manufacturing",
+      "Brakes and suspension"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "Brakes and suspension",
+      "Body and manufacturing",
+      "Powertrain"
+    ],
+    [
+      "Thermal management",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "EV and batteries"
+    ],
+    [
+      "Thermal management",
+      "Brakes and suspension",
+      "Body and manufacturing"
+    ],
+    [
+      "EV and batteries",
+      "Occupant safety",
+      "Body and manufacturing"
+    ],
+    [
+      "Occupant safety",
+      "Powertrain",
+      "EV and batteries"
+    ],
+    [
+      "Body and manufacturing",
+      "Brakes and suspension",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Thermal management",
+      "Vehicle electronics"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "EV and batteries"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Body and manufacturing",
+      "EV and batteries",
+      "Driver assistance"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "Thermal management"
+    ],
+    [
+      "Driver assistance",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "Vehicle electronics",
+      "Thermal management",
+      "Brakes and suspension"
+    ],
+    [
+      "Vehicle electronics",
+      "Driver assistance",
+      "Occupant safety"
+    ],
+    [
+      "Brakes and suspension",
+      "Body and manufacturing",
+      "EV and batteries"
+    ],
+    [
+      "Body and manufacturing",
+      "Powertrain",
+      "EV and batteries"
+    ],
+    [
+      "Brakes and suspension",
+      "EV and batteries",
+      "Driver assistance"
+    ],
+    [
+      "Occupant safety",
+      "Body and manufacturing",
+      "Brakes and suspension"
+    ],
+    [
+      "Brakes and suspension",
+      "Vehicle electronics",
+      "Driver assistance"
+    ],
+    [
+      "Body and manufacturing",
+      "Vehicle electronics",
+      "Brakes and suspension"
+    ],
+    [
+      "Thermal management",
+      "Driver assistance",
+      "Occupant safety"
+    ],
+    [
+      "Thermal management",
+      "Body and manufacturing",
+      "EV and batteries"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Powertrain"
+    ],
+    [
+      "Powertrain",
+      "Brakes and suspension",
+      "Thermal management"
+    ],
+    [
+      "Brakes and suspension",
+      "Powertrain",
+      "Driver assistance"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Occupant safety"
+    ],
+    [
+      "Body and manufacturing",
+      "Occupant safety",
+      "EV and batteries"
+    ],
+    [
+      "Body and manufacturing",
+      "EV and batteries",
+      "Vehicle electronics"
+    ],
+    [
+      "EV and batteries",
+      "Powertrain",
+      "Body and manufacturing"
+    ],
+    [
+      "Brakes and suspension",
+      "Vehicle electronics",
+      "Body and manufacturing"
+    ],
+    [
+      "Occupant safety",
+      "Brakes and suspension",
+      "Thermal management"
+    ],
+    [
+      "Vehicle electronics",
+      "Body and manufacturing",
+      "Driver assistance"
+    ],
+    [
+      "EV and batteries",
+      "Vehicle electronics",
+      "Driver assistance"
+    ],
+    [
+      "EV and batteries",
+      "Driver assistance",
+      "Powertrain"
+    ]
+  ]
+}

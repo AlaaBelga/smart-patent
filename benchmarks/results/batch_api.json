@@ -1,0 +1,52 @@
+{
+  "method": "sequential Flask test client; warm index; three rotated rounds; no network",
+  "dataset": "nbettencourt/google-patents-data-preview",
+  "revision": "deff048976080397c8770a1ce3324425540f3bdd",
+  "shard": "publications000000000000.parquet",
+  "shard_sha256": "af62fb4a29b1ae19bf09afb975a39b600e96e3d7255441f00d6494f2b5874151",
+  "workload_sha256": "649338e16a27af723c7ff0edffed7f071154470f15b43c4b8582cff008a19446",
+  "publications": 256,
+  "definitions": 80594,
+  "definitions_sha256": "c14beec3f51ef18162d5e27b4111c96aa28b75dd5db0087cc5166ab621daa270",
+  "index_build_seconds": 0.8214153340086341,
+  "identical_ordered_predictions": true,
+  "predictions_sha256": "4e2bf7c6751aba8671e35e01a6ff84a5d8a4d507e61c497e25b74c4bac833fd4",
+  "with_matches": 256,
+  "runs": {
+    "1": {
+      "seconds": [
+        0.6344244999927469,
+        0.6325488750007935,
+        0.6291049590217881
+      ],
+      "median_records_per_second": 404.7118098181407
+    },
+    "16": {
+      "seconds": [
+        0.5110513750114478,
+        0.5169961249921471,
+        0.5073534170514904
+      ],
+      "median_records_per_second": 500.9281111791656
+    },
+    "64": {
+      "seconds": [
+        0.5176683749887161,
+        0.5154092920129187,
+        0.5078792500426061
+      ],
+      "median_records_per_second": 496.6926362545737
+    }
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.3",
+  "versions": {
+    "Flask": "3.1.2",
+    "Werkzeug": "3.1.3",
+    "scikit-learn": "1.9.0",
+    "numpy": "2.5.1",
+    "scipy": "1.18.0",
+    "pandas": "2.3.2",
+    "pyarrow": "24.0.0"
+  }
+}

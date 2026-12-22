@@ -1,0 +1,14 @@
+{
+  "sample": 256,
+  "eligible": 254,
+  "without_unique_primary_group": 2,
+  "measure": "exact recorded primary IPC main group in top k; abstract only; IPC symbols masked",
+  "hits": {
+    "1": 13,
+    "4": 30
+  },
+  "fractions": {
+    "1": 0.051181102362204724,
+    "4": 0.11811023622047244
+  }
+}

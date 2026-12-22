@@ -1,0 +1,70 @@
+{
+  "hadoop": "3.5.0",
+  "runtime_mode": "yarn",
+  "hdfs_datanodes": 1,
+  "hdfs_input_blocks": 8,
+  "hdfs_replication": 1,
+  "hdfs_input_health": "HEALTHY",
+  "two_job_elapsed_seconds": 36.20870333304629,
+  "raw_rows_per_second": 9410.914190042377,
+  "data_quality_and_parity": {
+    "input_rows": 340757,
+    "valid_rows": 256420,
+    "missing_primary_ipc": 77971,
+    "ambiguous_primary_ipc": 3837,
+    "invalid_publication_date": 2238,
+    "invalid_primary_ipc": 291,
+    "verified_publications": 256420,
+    "exact_parity": true,
+    "output_keys": 80261,
+    "distinct_main_groups": 6140,
+    "year_range": [
+      "1903",
+      "2025"
+    ],
+    "section_year_keys": 710,
+    "main_group_year_keys": 79551,
+    "output_sha256": "1a0df10902b9b5e7a9486faea672cd8c8bd2d60eb1d0609fcc9a04c7dde94606"
+  },
+  "validation_job": {
+    "job_id": "job_1797879806484_0001",
+    "job_tracking_seconds": 15.26,
+    "counters": {
+      "Launched map tasks": 8,
+      "Launched reduce tasks": 2,
+      "Data-local map tasks": 8,
+      "Map input records": 340757,
+      "Map output records": 256420,
+      "Combine input records": 0,
+      "Combine output records": 0,
+      "Reduce input groups": 256420,
+      "Reduce input records": 256420,
+      "Reduce output records": 256420,
+      "Reduce shuffle bytes": 8114086,
+      "Failed Shuffles": 0,
+      "HDFS: Number of bytes read": 13285182,
+      "HDFS: Number of bytes written": 7601150
+    }
+  },
+  "trends_job": {
+    "job_id": "job_1797879806484_0002",
+    "job_tracking_seconds": 17.336,
+    "counters": {
+      "Launched map tasks": 2,
+      "Launched reduce tasks": 2,
+      "Data-local map tasks": 2,
+      "Map input records": 256420,
+      "Map output records": 512840,
+      "Combine input records": 512840,
+      "Combine output records": 107864,
+      "Reduce input groups": 80261,
+      "Reduce input records": 107864,
+      "Reduce output records": 80261,
+      "Reduce shuffle bytes": 2653095,
+      "Failed Shuffles": 0,
+      "HDFS: Number of bytes read": 7601378,
+      "HDFS: Number of bytes written": 1817104
+    }
+  },
+  "combiner_record_reduction": 0.789673192418688
+}
